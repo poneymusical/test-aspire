@@ -15,11 +15,11 @@
         <GridColumn Field="@nameof(PersonListItemDTO.Firstname)" FieldType="@(typeof(string))" Title="Firstname"/>
         <GridColumn Field="@nameof(PersonListItemDTO.Lastname)" FieldType="@(typeof(string))" Title="Lastname"/>
         <GridColumn Field="@nameof(PersonListItemDTO.BirthDate)" FieldType="@(typeof(DateOnly))" Title="Birthdate"/>
+        <GridColumn Field="@nameof(PersonListItemDTO.Age)" FieldType="@(typeof(int))" Title="Age"/>
     </GridColumns>
 </TelerikGrid>
 
 @code {
-
     async Task ReadItems(GridReadEventArgs args)
     {
         var result = await PersonsClient.SearchPersons(args.Request, CancellationToken.None);

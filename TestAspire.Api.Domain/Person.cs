@@ -32,6 +32,7 @@ public class Person
         }
     }
     
+    [Required]
     public DateOnly BirthDate { 
         get;
         set
@@ -48,4 +49,5 @@ public class Person
         Lastname = lastname;
         BirthDate = birthDate;
     }
+
 }
