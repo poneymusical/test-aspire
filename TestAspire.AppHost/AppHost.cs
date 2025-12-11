@@ -1,3 +1,4 @@
+using Scalar.Aspire;
 using Shared;
 
 var builder = DistributedApplication.CreateBuilder(args);
@@ -15,6 +16,13 @@ var apiService = builder.AddProject<Projects.TestAspire_Api>(Constants.Services.
     .WithHttpHealthCheck(Constants.Endpoints.Health)
     .WithReference(apiDatabase).WaitFor(apiDatabase)
     .WithReference(apiMigrationService).WaitForCompletion(apiMigrationService);
+
+var scalar = builder.AddScalarApiReference(options =>
+    {
+        options.AllowSelfSignedCertificates();
+        options.PreferHttpsEndpoint();
+    });
+scalar.WithApiReference(apiService);
 
 var frontend = builder.AddProject<Projects.TestAspire_Web>(Constants.Services.Frontend)
     .WithExternalHttpEndpoints()

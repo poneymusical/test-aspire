@@ -25,7 +25,8 @@ public class Worker(
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
             await RunMigrationAsync(dbContext, cancellationToken);
-            await SeedDataAsync(dbContext, cancellationToken);
+            if (!await dbContext.Set<Person>().AnyAsync(cancellationToken))
+                await SeedPersonsAsync(dbContext, cancellationToken);
         }
         catch (Exception ex)
         {
@@ -47,7 +48,7 @@ public class Worker(
         });
     }
 
-    private static async Task SeedDataAsync(
+    private static async Task SeedPersonsAsync(
         AppDbContext dbContext, CancellationToken cancellationToken)
     {
         var firstPerson = new Person("John", "Doe");
