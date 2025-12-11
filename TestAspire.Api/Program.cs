@@ -1,5 +1,5 @@
 using Shared;
-using TestAspire.ApiService.Persistence;
+using TestAspire.Api.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 

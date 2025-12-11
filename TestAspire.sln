@@ -6,7 +6,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestAspire.AppHost", "TestA
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestAspire.ServiceDefaults", "TestAspire.ServiceDefaults\TestAspire.ServiceDefaults.csproj", "{9FA019C6-E56B-41FB-A350-5C52CEF274FC}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestAspire.ApiService", "TestAspire.ApiService\TestAspire.ApiService.csproj", "{872AEA92-33B8-4E1B-BEC9-2DA5F8AF4F4C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestAspire.Api", "TestAspire.Api\TestAspire.Api.csproj", "{872AEA92-33B8-4E1B-BEC9-2DA5F8AF4F4C}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestAspire.Tests", "TestAspire.Tests\TestAspire.Tests.csproj", "{0A01CB69-5A58-45F6-9E1E-4AEE219F397D}"
 EndProject

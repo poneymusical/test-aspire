@@ -9,8 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\TestAspire.ApiService\TestAspire.ApiService.csproj" />
-    <ProjectReference Include="..\TestAspire.ServiceDefaults\TestAspire.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\TestAspire.Api\TestAspire.Api.csproj" />
     <ProjectReference Include="..\TestAspire.Web\TestAspire.Web.csproj" />
   </ItemGroup>
 

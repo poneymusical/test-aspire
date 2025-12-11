@@ -7,7 +7,7 @@ var postgres = builder.AddPostgres(Constants.Services.Postgres)
 
 var apiDatabase = postgres.AddDatabase(Constants.Databases.Api);
 
-var apiService = builder.AddProject<Projects.TestAspire_ApiService>(Constants.Services.Api)
+var apiService = builder.AddProject<Projects.TestAspire_Api>(Constants.Services.Api)
     .WithHttpHealthCheck(Constants.Endpoints.Health)
     .WithReference(apiDatabase)
     .WaitFor(apiDatabase);
