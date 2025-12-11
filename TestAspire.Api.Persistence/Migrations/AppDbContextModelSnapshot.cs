@@ -28,6 +28,9 @@ namespace TestAspire.Api.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<DateOnly>("BirthDate")
+                        .HasColumnType("date");
+
                     b.Property<string>("Firstname")
                         .IsRequired()
                         .HasMaxLength(255)

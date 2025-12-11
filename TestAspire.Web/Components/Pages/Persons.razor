@@ -1,0 +1,29 @@
+@page "/Persons"
+@using TestAspire.DTOs
+@using TestAspire.Web.ApiClients
+@inject PersonsClient PersonsClient
+
+<PageTitle>Persons</PageTitle>
+
+<h1>Persons</h1>
+
+<TelerikGrid TItem="@PersonListItemDTO" OnRead="@ReadItems"
+             FilterMode="@GridFilterMode.FilterMenu" Sortable="true" Pageable="true" Height="300px"
+             Class="grid">
+    <GridColumns>
+        <GridColumn Field="@nameof(PersonListItemDTO.Id)" FieldType="@(typeof(Guid))" Title="Id" Visible="false"/>
+        <GridColumn Field="@nameof(PersonListItemDTO.Firstname)" FieldType="@(typeof(string))" Title="Firstname"/>
+        <GridColumn Field="@nameof(PersonListItemDTO.Lastname)" FieldType="@(typeof(string))" Title="Lastname"/>
+        <GridColumn Field="@nameof(PersonListItemDTO.BirthDate)" FieldType="@(typeof(DateOnly))" Title="Birthdate"/>
+    </GridColumns>
+</TelerikGrid>
+
+@code {
+
+    async Task ReadItems(GridReadEventArgs args)
+    {
+        var result = await PersonsClient.SearchPersons(args.Request, CancellationToken.None);
+        args.Data = result.Data;
+        args.Total = result.TotalCount;
+    }
+}

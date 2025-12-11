@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Hosting;
 using Scalar.Aspire;
 using Shared;
 
@@ -19,10 +20,11 @@ var apiService = builder.AddProject<Projects.TestAspire_Api>(Constants.Services.
 
 var scalar = builder.AddScalarApiReference(options =>
     {
-        options.AllowSelfSignedCertificates();
+        if (builder.Environment.IsDevelopment())
+            options.AllowSelfSignedCertificates();
         options.PreferHttpsEndpoint();
-    });
-scalar.WithApiReference(apiService);
+    })
+    .WithApiReference(apiService).WaitFor(apiService);
 
 var frontend = builder.AddProject<Projects.TestAspire_Web>(Constants.Services.Frontend)
     .WithExternalHttpEndpoints()

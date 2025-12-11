@@ -31,10 +31,21 @@ public class Person
             field = value;
         }
     }
+    
+    public DateOnly BirthDate { 
+        get;
+        set
+        {
+            if (value >= DateOnly.FromDateTime(DateTime.Today))
+                throw new ArgumentException("Birthdate cannot be in the future", nameof(value));
+            field = value;
+        } 
+    }
 
-    public Person(string firstname, string lastname)
+    public Person(string firstname, string lastname, DateOnly birthDate)
     {
         Firstname = firstname;
         Lastname = lastname;
+        BirthDate = birthDate;
     }
 }

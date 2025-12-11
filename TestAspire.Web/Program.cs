@@ -11,7 +11,7 @@ builder.AddServiceDefaults();
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-
+builder.Services.AddTelerikBlazor();
 builder.Services.AddOutputCache();
 
 builder.Services.AddHttpClient<PersonsClient>(client =>
