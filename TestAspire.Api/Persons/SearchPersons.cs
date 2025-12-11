@@ -17,7 +17,10 @@ internal static class SearchPersons
     {
         var queryable = dbContext.Set<Person>().AsNoTracking();
 
+        //This could be done in the Blazor app directly to avoid passing the age as a property of the DTO.
+        //The class is exactly the same => the code to replace the filter is strictly identical.
         ReplaceAgeFilterByBirthDateFilter(dataSourceRequest);
+        
         var dataSourceResult = await queryable.ToDataSourceResultAsync(dataSourceRequest, person =>
             new PersonListItemDTO(person.Id, person.Firstname, person.Lastname, person.BirthDate));
 
@@ -55,7 +58,7 @@ internal static class SearchPersons
         switch (filterDescriptor.Operator)
         {
             case FilterOperator.IsGreaterThan:
-                //Si age > 10 au 01/01/2025, alors anniversaire <= 01/01/2014
+                //If age > 10 at 2025-01-01 -> birthdate <= 2014-01-01
                 return new FilterDescriptor
                 {
                     Member = nameof(Person.BirthDate),
@@ -63,7 +66,7 @@ internal static class SearchPersons
                     Value = ConvertAgeToThresholdBirthDate(age + 1)
                 };
             case FilterOperator.IsGreaterThanOrEqualTo:
-                //Si age >= 10 au 01/01/2025, alors anniversaire <= 01/01/2015
+                //If age >= 10 at 2025-01-01 -> birthdate <= 2015-01-01
                 return new FilterDescriptor
                 {
                     Member = nameof(Person.BirthDate),
@@ -71,7 +74,7 @@ internal static class SearchPersons
                     Value = ConvertAgeToThresholdBirthDate(age)
                 };
             case FilterOperator.IsLessThan:
-                //Si age < 10 au 01/01/2025, alors anniversaire > 01/01/2015
+                //If age < 10 at 2025-01-01 -> birthdate > 2015-01-01
                 return new FilterDescriptor
                 {
                     Member = nameof(Person.BirthDate),
@@ -79,7 +82,7 @@ internal static class SearchPersons
                     Value = ConvertAgeToThresholdBirthDate(age)
                 };
             case FilterOperator.IsLessThanOrEqualTo:
-                //Si age <= 10 au 01/01/2025, alors anniversaire > 01/01/2014
+                //If age <= 10 at 2025-01-01 -> birthdate > 2014-01-01
                 return new FilterDescriptor
                 {
                     Member = nameof(Person.BirthDate),
@@ -87,7 +90,7 @@ internal static class SearchPersons
                     Value = ConvertAgeToThresholdBirthDate(age + 1)
                 };
             case FilterOperator.IsEqualTo:
-                //Si age = 10 au 01/01/2025, alors anniversaire > 01/01/2014 et anniversaire <= 01/01/2015
+                //if age == 10 at 2025-01-01 -> birthdate > 2014-01-01 and birthdate <= 2015-01-01
                 return new CompositeFilterDescriptor
                 {
                     LogicalOperator = FilterCompositionLogicalOperator.And,
@@ -108,7 +111,7 @@ internal static class SearchPersons
                     ]
                 };
             case FilterOperator.IsNotEqualTo:
-                //Si age != 10 au 01/01/2025, alors anniversaire <= 01/01/2014 ou anniversaire > 01/01/2015
+                //If age != 10 at 2025-01-01 -> birthdate <= 2014-01-01 or birthdate > 2015-01-01
                 return new CompositeFilterDescriptor
                 {
                     LogicalOperator = FilterCompositionLogicalOperator.Or,
