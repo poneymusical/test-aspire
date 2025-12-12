@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace TestAspire.Api.Domain;
@@ -5,8 +6,7 @@ namespace TestAspire.Api.Domain;
 public class Person
 {
     public Guid Id { get; private set; } = Guid.NewGuid();
-
-    [Required]
+    
     [MaxLength(255)]
     public string Lastname
     {
@@ -18,8 +18,7 @@ public class Person
             field = value;
         }
     }
-
-    [Required]
+    
     [MaxLength(255)]
     public string Firstname
     {
@@ -32,7 +31,6 @@ public class Person
         }
     }
     
-    [Required]
     public DateOnly BirthDate { 
         get;
         set
@@ -43,6 +41,9 @@ public class Person
         } 
     }
 
+    private Collection<Membership> _memberships = [];
+    public IReadOnlyCollection<Membership> Memberships => _memberships.AsReadOnly();
+    
     public Person(string firstname, string lastname, DateOnly birthDate)
     {
         Firstname = firstname;
@@ -50,4 +51,28 @@ public class Person
         BirthDate = birthDate;
     }
 
+    public void JoinDepartment(Department department)
+    {
+        if (_memberships.Any(m => m.Department == department && m.IsActive))
+            throw new InvalidOperationException("Person is already member of this department");
+
+        var newMembership = new Membership(this, department);
+        _memberships.Add(newMembership);
+    }
+    
+    public void LeaveDepartment(Department department)
+    {
+        var membership = _memberships.SingleOrDefault(m => m.Department == department && m.IsActive);
+        if (membership is null)
+            throw new InvalidOperationException("Person is not member of this department");
+        membership.Leave();
+    }
+
+    public override bool Equals(object? obj) => obj is Person person && Id == person.Id;
+
+    public override int GetHashCode() => Id.GetHashCode();
+
+    public static bool operator ==(Person? left, Person? right) => left?.Equals(right) ?? right is null;
+
+    public static bool operator !=(Person? left, Person? right) => !(left == right);
 }

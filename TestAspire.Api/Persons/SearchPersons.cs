@@ -32,6 +32,22 @@ internal static class SearchPersons
         return TypedResults.Ok(dataEnvelope);
     }
 
+    private static void ReplaceAgeFilterByBirthDateFilter(DataSourceRequest dataSourceRequest)
+    {
+        var ageIFilter = dataSourceRequest.Filters
+            .FirstOrDefault(ifd =>
+                ifd is CompositeFilterDescriptor cfd
+                && cfd.FilterDescriptors.Cast<FilterDescriptor>()
+                    .Any(fd => fd.Member == nameof(PersonListItemDTO.Age)));
+
+        if (ageIFilter is null)
+            return;
+
+        var ageIFilterIndex = dataSourceRequest.Filters.IndexOf(ageIFilter);
+        dataSourceRequest.Filters.RemoveAt(ageIFilterIndex);
+        dataSourceRequest.Filters.Insert(ageIFilterIndex, ConvertAgeFilterToBirthDateFilter(ageIFilter)); 
+    }
+    
     private static IFilterDescriptor ConvertAgeFilterToBirthDateFilter(IFilterDescriptor iFilterDescriptor)
     {
         switch (iFilterDescriptor)
@@ -132,26 +148,10 @@ internal static class SearchPersons
                     ]
                 };
             default:
-                throw new ArgumentOutOfRangeException(nameof(filterDescriptor), "Unsupported filter type for age");
+                throw new ArgumentOutOfRangeException(nameof(filterDescriptor), "Unsupported filter operator");
         }
     }
-
-    private static void ReplaceAgeFilterByBirthDateFilter(DataSourceRequest dataSourceRequest)
-    {
-        var ageIFilter = dataSourceRequest.Filters
-            .FirstOrDefault(ifd =>
-                ifd is CompositeFilterDescriptor cfd
-                && cfd.FilterDescriptors.Cast<FilterDescriptor>()
-                    .Any(fd => fd.Member == nameof(PersonListItemDTO.Age)));
-
-        if (ageIFilter is null)
-            return;
-
-        var ageIFilterIndex = dataSourceRequest.Filters.IndexOf(ageIFilter);
-        dataSourceRequest.Filters.RemoveAt(ageIFilterIndex);
-        dataSourceRequest.Filters.Insert(ageIFilterIndex, ConvertAgeFilterToBirthDateFilter(ageIFilter)); 
-    }
-
+    
     private static DateOnly ConvertAgeToThresholdBirthDate(int age) =>
         DateOnly.FromDateTime(DateTime.Today).AddYears(-age);
 }
