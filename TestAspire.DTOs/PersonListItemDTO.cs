@@ -1,19 +1,11 @@
 namespace TestAspire.DTOs;
 
-public record PersonListItemDTO(Guid Id, string Firstname, string Lastname, DateOnly BirthDate)
+public record PersonListItemDTO
 {
-    public Guid Id { get; init; } = Id;
-    public string Firstname { get; init; } = Firstname;
-    public string Lastname { get; init; } = Lastname;
-    public DateOnly BirthDate { get; init; } = BirthDate;
-    public int Age { get; } = ComputeAge(BirthDate);
-
-    private static int ComputeAge(DateOnly birthDate)
-    {
-        var today = DateOnly.FromDateTime(DateTime.Today);
-        var age = today.Year - birthDate.Year;
-        if (birthDate.AddYears(age) > today)
-            age--;
-        return age;
-    }
+    public required Guid Id { get; init; }
+    public required string Firstname { get; init; }
+    public required string Lastname { get; init; }
+    public required DateOnly BirthDate { get; init; }
+    public required int Age { get; init; }
+    public required List<DepartmentDTO> ActiveMemberships { get; init; } = [];
 }

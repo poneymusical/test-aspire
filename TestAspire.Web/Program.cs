@@ -14,12 +14,9 @@ builder.Services.AddRazorComponents()
 builder.Services.AddTelerikBlazor();
 builder.Services.AddOutputCache();
 
-builder.Services.AddHttpClient<PersonsClient>(client =>
-    {
-        // This URL uses "https+http://" to indicate HTTPS is preferred over HTTP.
-        // Learn more about service discovery scheme resolution at https://aka.ms/dotnet/sdschemes.
-        client.BaseAddress = new($"https+http://{Constants.Services.Api}");
-    });
+var apiBaseAddress = new Uri($"https+http://{Constants.Services.Api}");
+builder.Services.AddHttpClient<PersonsClient>(client => client.BaseAddress = apiBaseAddress);
+builder.Services.AddHttpClient<DepartmentsClient>(client => client.BaseAddress = apiBaseAddress);
 
 var app = builder.Build();
 

@@ -1,14 +1,17 @@
 @page "/"
+@using Telerik.DataSource
+@using Telerik.DataSource.Extensions
 @using TestAspire.DTOs
 @using TestAspire.Web.ApiClients
 @inject PersonsClient PersonsClient
+@inject DepartmentsClient DepartmentsClient
 
 <PageTitle>Persons</PageTitle>
 
 <h1>Persons</h1>
 
-<TelerikGrid TItem="@PersonListItemDTO" OnRead="@ReadItems"
-             FilterMode="@GridFilterMode.FilterMenu" Sortable="true" Pageable="true" Height="300px"
+<TelerikGrid TItem="@PersonListItemDTO" OnRead="@Read"
+             FilterMode="@GridFilterMode.FilterMenu" Sortable="true" Pageable="true" Height="600px" Resizable="true"
              Class="grid">
     <GridColumns>
         <GridColumn Field="@nameof(PersonListItemDTO.Id)" FieldType="@(typeof(Guid))" Title="Id" Visible="false"/>
@@ -16,14 +19,74 @@
         <GridColumn Field="@nameof(PersonListItemDTO.Lastname)" FieldType="@(typeof(string))" Title="Lastname"/>
         <GridColumn Field="@nameof(PersonListItemDTO.BirthDate)" FieldType="@(typeof(DateOnly))" Title="Birthdate"/>
         <GridColumn Field="@nameof(PersonListItemDTO.Age)" FieldType="@(typeof(int))" Title="Age"/>
+        <GridColumn Field="@nameof(PersonListItemDTO.ActiveMemberships)" Title="Active memberships"
+                    HeaderClass="@_activeMembershipsHeaderClass">
+            <Template>
+                <span>
+                    @string.Join(",", ((PersonListItemDTO)context).ActiveMemberships.Select(d => d.Name))
+                </span>
+            </Template>
+            <FilterMenuTemplate Context="context">
+                <TelerikMultiSelect Data="@_allDepartments"
+                                    @bind-Value="@_membershipsFilteredValues"
+                                    ValueField="@nameof(DepartmentDTO.Id)"
+                                    TextField="@nameof(DepartmentDTO.Name)"
+                                    AutoClose="false"
+                                    Filterable="true" />
+            </FilterMenuTemplate>
+            <FilterMenuButtonsTemplate Context="filterContext">
+                <TelerikButton OnClick="@(async _ => await filterContext.FilterAsync())" Class="telerik-blazor k-button k-button-solid k-rounded-md k-button-md k-button-solid-primary">Filter</TelerikButton>
+                <TelerikButton OnClick="@(() => ClearActiveMembershipsFilter(filterContext))" Class="telerik-blazor k-button k-button-solid k-rounded-md k-button-md k-button-solid-base">Clear</TelerikButton>
+            </FilterMenuButtonsTemplate>
+        </GridColumn>
     </GridColumns>
 </TelerikGrid>
 
 @code {
-    async Task ReadItems(GridReadEventArgs args)
+    List<DepartmentDTO> _allDepartments = [];
+
+    protected override async Task OnInitializedAsync()
     {
+        _allDepartments = await DepartmentsClient.GetAllDepartments(CancellationToken.None);
+        await base.OnInitializedAsync();
+    }
+
+    async Task Read(GridReadEventArgs args)
+    {
+        AddActiveMembershipsFilter(args.Request);
         var result = await PersonsClient.SearchPersons(args.Request, CancellationToken.None);
         args.Data = result.Data;
         args.Total = result.TotalCount;
+    }
+
+    List<Guid> _membershipsFilteredValues = [];
+    private string _activeMembershipsHeaderClass = "";
+    
+    void ClearActiveMembershipsFilter(FilterMenuTemplateContext context)
+    {
+        _membershipsFilteredValues.Clear();
+        _activeMembershipsHeaderClass = "";
+    }
+
+    void AddActiveMembershipsFilter(DataSourceRequest request)
+    {
+        if (!_membershipsFilteredValues.Any())
+            return;
+
+        var membershipsFilter = new CompositeFilterDescriptor
+        {
+            FilterDescriptors = [],
+            LogicalOperator = FilterCompositionLogicalOperator.Or
+        };
+        membershipsFilter.FilterDescriptors.AddRange(_membershipsFilteredValues.Select(v => new FilterDescriptor
+        {
+            Member = nameof(PersonListItemDTO.ActiveMemberships),
+            MemberType = typeof(Guid),
+            Operator = FilterOperator.Contains,
+            Value = v
+        }));
+
+        request.Filters.Add(membershipsFilter);
+        _activeMembershipsHeaderClass = "";
     }
 }

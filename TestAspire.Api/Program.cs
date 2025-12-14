@@ -1,4 +1,5 @@
 using Shared;
+using TestAspire.Api.Departments;
 using TestAspire.Api.Persistence;
 using TestAspire.Api.Persons;
 
@@ -16,5 +17,6 @@ var app = builder.Build();
 app.UseExceptionHandler();
 app.MapOpenApi();
 app.MapPersonsEndpoints();
+app.MapDepartmentsEndpoints();
 app.MapDefaultEndpoints();
 app.Run();

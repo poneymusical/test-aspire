@@ -14,7 +14,7 @@ public class Worker(
     public const string ActivitySourceName = "Migrations";
     private static readonly ActivitySource ActivitySource = new(ActivitySourceName);
 
-    protected override async Task ExecuteAsync(CancellationToken cancellationToken)
+    protected override async Task ExecuteAsync(CancellationToken ct)
     {
         using var activity = ActivitySource.StartActivity("Migrating database", ActivityKind.Client);
         try
@@ -22,8 +22,8 @@ public class Worker(
             using var scope = serviceProvider.CreateScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-            await RunMigrationAsync(dbContext, cancellationToken);
-            await SeedPersonsAsync(dbContext, cancellationToken);
+            await RunMigrationAsync(dbContext, ct);
+            await SeedDataAsync(dbContext, ct);
         }
         catch (Exception ex)
         {
@@ -34,28 +34,67 @@ public class Worker(
         hostApplicationLifetime.StopApplication();
     }
 
-    private static async Task RunMigrationAsync(AppDbContext dbContext, CancellationToken cancellationToken)
+    private static async Task RunMigrationAsync(AppDbContext dbContext, CancellationToken ct)
     {
         var strategy = dbContext.Database.CreateExecutionStrategy();
-        await strategy.ExecuteAsync(async () => { await dbContext.Database.MigrateAsync(cancellationToken); });
+        await strategy.ExecuteAsync(async () => { await dbContext.Database.MigrateAsync(ct); });
     }
-
-    private async Task SeedPersonsAsync(AppDbContext dbContext, CancellationToken cancellationToken)
+    
+    private async Task SeedDataAsync(AppDbContext dbContext, CancellationToken ct)
     {
-        if (!environment.IsDevelopment() || await dbContext.Set<Person>().AnyAsync(cancellationToken))
-            return;
-
-        var firstPerson = new Person("Guillaume", "Dujardin", DateOnly.FromDateTime(new DateTime(1988, 10, 11)));
-
         var strategy = dbContext.Database.CreateExecutionStrategy();
         await strategy.ExecuteAsync(async () =>
         {
-            await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
+            await using var transaction = await dbContext.Database.BeginTransactionAsync(ct);
 
-            await dbContext.Set<Person>().AddAsync(firstPerson, cancellationToken);
-            await dbContext.SaveChangesAsync(cancellationToken);
+            await SeedDepartmentsAsync(dbContext, ct);
+            await SeedPersonsAsync(dbContext, ct);
             
-            await transaction.CommitAsync(cancellationToken);
+            await dbContext.SaveChangesAsync(ct);
+            await transaction.CommitAsync(ct);
         });
+    }
+
+    private readonly List<Department> _departments = [];
+    private readonly List<Person> _persons = [];
+
+    private async Task SeedDepartmentsAsync(AppDbContext dbContext, CancellationToken ct)
+    {
+        if (!environment.IsDevelopment())
+            return;
+
+        if (await dbContext.Set<Department>().AnyAsync(ct))
+            _departments.AddRange(await dbContext.Set<Department>().ToListAsync(ct));
+        else
+        {
+            _departments.Add(new Department("Development"));
+            _departments.Add(new Department("Infrastructure"));
+            _departments.Add(new Department("Human Resources"));
+            await dbContext.Set<Department>().AddRangeAsync(_departments, ct);    
+        }
+    }
+    
+    private async Task SeedPersonsAsync(AppDbContext dbContext, CancellationToken ct)
+    {
+        if (!environment.IsDevelopment())
+            return;
+
+        if (await dbContext.Set<Person>().AnyAsync(ct))
+            _persons.AddRange(await dbContext.Set<Person>().ToListAsync(ct));
+        else
+        {
+            var person1 = new Person("John", "Doe", DateOnly.FromDateTime(new DateTime(1967, 03, 10)));
+            person1.JoinDepartment(_departments[0]);
+            person1.JoinDepartment(_departments[1]);
+            person1.LeaveDepartment(_departments[1]);
+            _persons.Add(person1);
+
+            var person2 = new Person("Guillaume", "Dujardin", DateOnly.FromDateTime(new DateTime(1988, 10, 11)));
+            person2.JoinDepartment(_departments[1]);
+            person2.JoinDepartment(_departments[2]);
+            person2.LeaveDepartment(_departments[2]);
+            _persons.Add(person2);
+            await dbContext.Set<Person>().AddRangeAsync(_persons, ct);
+        }
     }
 }

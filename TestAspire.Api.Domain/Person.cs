@@ -50,6 +50,15 @@ public class Person
         Lastname = lastname;
         BirthDate = birthDate;
     }
+    
+    public int ComputeAge()
+    {
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        var age = today.Year - BirthDate.Year;
+        if (BirthDate.AddYears(age) > today)
+            age--;
+        return age;
+    }
 
     public void JoinDepartment(Department department)
     {

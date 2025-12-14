@@ -5,7 +5,8 @@ using Shared;
 var builder = DistributedApplication.CreateBuilder(args);
 
 var postgres = builder.AddPostgres(Constants.Services.Postgres)
-    .WithDataVolume();
+    .WithDataVolume()
+    .WithLifetime(ContainerLifetime.Persistent);
 
 var apiDatabase = postgres.AddDatabase(Constants.Databases.Api);
 
