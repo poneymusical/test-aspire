@@ -5,7 +5,8 @@ using Telerik.DataSource;
 using Telerik.DataSource.Extensions;
 using TestAspire.Api.Domain;
 using TestAspire.Api.Persistence;
-using TestAspire.DTOs;
+using TestAspire.Shared;
+using TestAspire.Shared.DTOs;
 
 namespace TestAspire.Api.Persons;
 

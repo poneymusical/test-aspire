@@ -1,18 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="postgres-service" uuid="f17bd8f5-c272-4851-9c01-e4b8e4029d1c">
+    <data-source source="LOCAL" name="postgres-service" uuid="cb4eb4ea-8bc4-4a35-b8ff-5d7e02aebd9d">
       <driver-ref>postgresql</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.postgresql.Driver</jdbc-driver>
-      <jdbc-url>jdbc:postgresql://localhost:32875/?password=VSWj%28F%2194%2B%7B%293n3-3a%7D%7B*%2B&amp;user=postgres</jdbc-url>
-      <working-dir>$ProjectFileDir$</working-dir>
-    </data-source>
-    <data-source source="LOCAL" name="postgres-service" uuid="ada98922-3757-4b57-82f2-5dc37ecb1f6e">
-      <driver-ref>postgresql</driver-ref>
-      <synchronize>true</synchronize>
-      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
-      <jdbc-url>jdbc:postgresql://localhost:32768/?password=VSWj%28F%2194%2B%7B%293n3-3a%7D%7B*%2B&amp;user=postgres</jdbc-url>
+      <jdbc-url>jdbc:postgresql://localhost:32776/?password=VSWj%28F%2194%2B%7B%293n3-3a%7D%7B*%2B&amp;user=postgres</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
   </component>

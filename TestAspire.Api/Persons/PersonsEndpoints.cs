@@ -11,5 +11,15 @@ internal static class PersonsEndpoints
             .WithName("SearchPersons")
             .WithDisplayName("Search persons")
             .WithDescription("Search persons with pagination, filtering and sorting");
+        
+        group.MapDelete("/{id}", DeletePerson.Execute)
+            .WithName("DeletePerson")
+            .WithDisplayName("Delete person")
+            .WithDescription("Delete a person by id");
+        
+        group.MapPost("/", AddPerson.Execute)
+            .WithName("AddPerson")
+            .WithDisplayName("Add person")
+            .WithDescription("Add a new person");
     }
 }

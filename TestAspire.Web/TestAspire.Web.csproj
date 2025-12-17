@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\TestAspire.DTOs\TestAspire.DTOs.csproj" />
+    <ProjectReference Include="..\TestAspire.Shared\TestAspire.Shared.csproj" />
     <ProjectReference Include="..\TestAspire.ServiceDefaults\TestAspire.ServiceDefaults.csproj" />
   </ItemGroup>
 

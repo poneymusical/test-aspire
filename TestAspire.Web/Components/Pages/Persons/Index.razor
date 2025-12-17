@@ -1,7 +1,7 @@
-@page "/"
+@page "/persons"
 @using Telerik.DataSource
 @using Telerik.DataSource.Extensions
-@using TestAspire.DTOs
+@using TestAspire.Shared.DTOs
 @using TestAspire.Web.ApiClients
 @inject PersonsClient PersonsClient
 @inject DepartmentsClient DepartmentsClient
@@ -10,9 +10,11 @@
 
 <h1>Persons</h1>
 
-<TelerikGrid TItem="@PersonListItemDTO" OnRead="@Read"
-             FilterMode="@GridFilterMode.FilterMenu" Sortable="true" Pageable="true" Height="600px" Resizable="true"
-             Class="grid">
+<NavLink class="btn btn-primary" href="/persons/add">Add person</NavLink>
+
+<TelerikGrid TItem="@PersonListItemDTO" OnRead="@Read" FilterMode="@GridFilterMode.FilterMenu" 
+             Sortable="true" Pageable="true" Height="600px" Resizable="true" Class="grid"
+             EditMode="GridEditMode.None">
     <GridColumns>
         <GridColumn Field="@nameof(PersonListItemDTO.Id)" FieldType="@(typeof(Guid))" Title="Id" Visible="false"/>
         <GridColumn Field="@nameof(PersonListItemDTO.Firstname)" FieldType="@(typeof(string))" Title="Firstname"/>
@@ -23,7 +25,11 @@
                     HeaderClass="@_activeMembershipsHeaderClass">
             <Template>
                 <span>
-                    @string.Join(",", ((PersonListItemDTO)context).ActiveMemberships.Select(d => d.Name))
+                    @{
+                        var activeMemberships = ((PersonListItemDTO)context).ActiveMemberships;
+                    }
+                    @(activeMemberships.Any() 
+                        ? string.Join(",", activeMemberships.Select(d => d.Name)) : "(none)")
                 </span>
             </Template>
             <FilterMenuTemplate Context="context">
@@ -35,10 +41,14 @@
                                     Filterable="true" />
             </FilterMenuTemplate>
             <FilterMenuButtonsTemplate Context="filterContext">
-                <TelerikButton OnClick="@(async _ => await filterContext.FilterAsync())" Class="telerik-blazor k-button k-button-solid k-rounded-md k-button-md k-button-solid-primary">Filter</TelerikButton>
-                <TelerikButton OnClick="@(() => ClearActiveMembershipsFilter(filterContext))" Class="telerik-blazor k-button k-button-solid k-rounded-md k-button-md k-button-solid-base">Clear</TelerikButton>
+                <TelerikButton Icon="@SvgIcon.Filter" OnClick="@(async _ => await filterContext.FilterAsync())" Class="telerik-blazor k-button k-button-solid k-rounded-md k-button-md k-button-solid-primary">Filter</TelerikButton>
+                <TelerikButton Icon="@SvgIcon.FilterClear" OnClick="@(() => ClearActiveMembershipsFilter(filterContext))" Class="telerik-blazor k-button k-button-solid k-rounded-md k-button-md k-button-solid-base">Clear</TelerikButton>
             </FilterMenuButtonsTemplate>
         </GridColumn>
+        <GridCommandColumn>
+            <GridCommandButton Command="OpenEditForm" Icon="@SvgIcon.Pencil"/>
+            <GridCommandButton Command="Delete" Icon="@SvgIcon.EraserSolid" OnClick="@DeleteOnClickHandler"/>
+        </GridCommandColumn>
     </GridColumns>
 </TelerikGrid>
 
@@ -88,5 +98,11 @@
 
         request.Filters.Add(membershipsFilter);
         _activeMembershipsHeaderClass = "";
+    }
+    
+    private async Task DeleteOnClickHandler(GridCommandEventArgs args)
+    {
+        var personId = ((PersonListItemDTO)args.Item).Id;
+        await PersonsClient.DeletePerson(personId, CancellationToken.None);
     }
 }

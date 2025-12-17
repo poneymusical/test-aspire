@@ -26,7 +26,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestAspire.Api.Persistence"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestAspire.Api.MigrationService", "TestAspire.Api.MigrationService\TestAspire.Api.MigrationService.csproj", "{CB24FDF1-E33D-4BDD-8EA3-4A917B90B9C4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestAspire.DTOs", "TestAspire.DTOs\TestAspire.DTOs.csproj", "{61CA08B7-2DE7-4482-8D17-1BAF51BEC1FD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestAspire.Shared", "TestAspire.Shared\TestAspire.Shared.csproj", "{61CA08B7-2DE7-4482-8D17-1BAF51BEC1FD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

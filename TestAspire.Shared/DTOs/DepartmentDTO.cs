@@ -1,4 +1,4 @@
-namespace TestAspire.DTOs;
+namespace TestAspire.Shared.DTOs;
 
 public record DepartmentDTO
 {

@@ -94,13 +94,13 @@ namespace TestAspire.Api.Persistence.Migrations
                     b.HasOne("TestAspire.Api.Domain.Department", "Department")
                         .WithMany()
                         .HasForeignKey("DepartmentId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("TestAspire.Api.Domain.Person", "Person")
                         .WithMany("Memberships")
                         .HasForeignKey("PersonId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Department");

@@ -1,4 +1,5 @@
-using TestAspire.DTOs;
+using TestAspire.Shared;
+using TestAspire.Shared.DTOs;
 
 namespace TestAspire.Web.ApiClients;
 

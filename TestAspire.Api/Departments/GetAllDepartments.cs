@@ -2,7 +2,8 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using TestAspire.Api.Domain;
 using TestAspire.Api.Persistence;
-using TestAspire.DTOs;
+using TestAspire.Shared;
+using TestAspire.Shared.DTOs;
 
 namespace TestAspire.Api.Departments;
 

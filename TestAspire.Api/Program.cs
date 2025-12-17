@@ -9,6 +9,7 @@ builder.AddServiceDefaults();
 
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
+builder.Services.AddValidation();
 builder.AddNpgsqlDbContext<AppDbContext>(Constants.Databases.Api);
 
 var app = builder.Build();

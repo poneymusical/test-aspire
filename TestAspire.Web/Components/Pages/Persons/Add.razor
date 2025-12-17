@@ -1,0 +1,47 @@
+@page "/persons/add"
+@using TestAspire.Shared.DTOs
+@using TestAspire.Web.ApiClients
+@inject ILogger<Add> Logger;
+@inject PersonsClient PersonsClient;
+@inject NavigationManager Navigation;
+
+<h1>Add a person</h1>
+
+<form method="post" @onsubmit="Submit" @formname="person-add-form">
+    <AntiforgeryToken/>
+    <div>
+        <label>
+            <span class="form-label">Firstname</span> 
+            <InputText @bind-Value="Model.Firstname" class="form-control" />
+        </label>
+    </div>
+    <div>
+        <label>
+            <span class="form-label">Lastname</span> 
+            <InputText @bind-Value="Model.Lastname" class="form-control" />
+        </label>
+    </div>
+    <div>
+        <label>
+            <span class="form-label">Birthdate</span> 
+            <InputDate TValue="DateOnly" @bind-Value="Model.BirthDate" class="form-control" />
+        </label>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-secondary" href="/persons">Cancel</a>
+    </div>
+</form>
+
+@code {
+
+    [SupplyParameterFromForm(FormName = "person-add-form")]
+    private AddPersonDTO Model { get; set; } = new();
+
+    private async Task Submit()
+    {
+        Logger.LogInformation("In Submit");
+        await PersonsClient.AddPerson(Model, CancellationToken.None);
+        Navigation.NavigateTo("/persons");
+    }
+}
