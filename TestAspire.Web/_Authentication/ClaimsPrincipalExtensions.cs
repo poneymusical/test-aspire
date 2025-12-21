@@ -1,6 +1,6 @@
 using System.Security.Claims;
 
-namespace TestAspire.Web.Authentication;
+namespace TestAspire.Web._Authentication;
 
 internal static class ClaimsPrincipalExtensions
 {

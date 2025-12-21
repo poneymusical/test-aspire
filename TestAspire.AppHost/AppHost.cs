@@ -24,13 +24,22 @@ var apiService = builder.AddProject<Projects.TestAspire_Api>(Constants.Services.
     .WithReference(apiMigrationService).WaitForCompletion(apiMigrationService)
     .WithReference(keycloak).WaitFor(keycloak);
 
-var scalar = builder.AddScalarApiReference(options =>
-    {
-        if (builder.Environment.IsDevelopment())
-            options.AllowSelfSignedCertificates();
-        options.PreferHttpsEndpoint();
-    })
-    .WithApiReference(apiService).WaitFor(apiService);
+// var scalar = builder.AddScalarApiReference(Constants.Services.Scalar, Constants.Ports.Scalar, options =>
+//     {
+//         if (builder.Environment.IsDevelopment())
+//             options.AllowSelfSignedCertificates();
+//         options.PreferHttpsEndpoint();
+//         options.WithTheme(ScalarTheme.Purple);
+//         options.AddPreferredSecuritySchemes("OAuth2")
+//             .AddAuthorizationCodeFlow("OAuth2", flow =>
+//             {
+//                 flow.WithClientId(Constants.Authentication.ScalarClient);
+//                 flow.WithAuthorizationUrl($"https+http://{Constants.Services.Keycloak}/auth/realms/{Constants.Authentication.Realm}/protocol/openid-connect/auth");
+//                 flow.WithTokenUrl($"https+http://{Constants.Services.Keycloak}/auth/realms/{Constants.Authentication.Realm}/protocol/openid-connect/token");
+//                 flow.WithSelectedScopes("api");
+//             });
+//     })
+//     .WithApiReference(apiService).WaitFor(apiService);
 
 var frontend = builder.AddProject<Projects.TestAspire_Web>(Constants.Services.Frontend)
     .WithExternalHttpEndpoints()

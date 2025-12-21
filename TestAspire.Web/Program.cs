@@ -1,9 +1,6 @@
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.IdentityModel.Logging;
-using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Shared;
-using TestAspire.Web._Setup;
+using TestAspire.Web._Authentication;
 using TestAspire.Web.ApiClients;
 using TestAspire.Web.Components;
 
@@ -22,8 +19,10 @@ builder.Services.AddTelerikBlazor();
 builder.Services.AddOutputCache();
 
 var apiBaseAddress = new Uri($"https+http://{Constants.Services.Api}");
-builder.Services.AddHttpClient<PersonsClient>(client => client.BaseAddress = apiBaseAddress);
-builder.Services.AddHttpClient<DepartmentsClient>(client => client.BaseAddress = apiBaseAddress);
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddTransient<AuthorizationHeaderHandler>();
+builder.Services.AddHttpClient<PersonsClient>(client => client.BaseAddress = apiBaseAddress).AddHttpMessageHandler<AuthorizationHeaderHandler>();
+builder.Services.AddHttpClient<DepartmentsClient>(client => client.BaseAddress = apiBaseAddress).AddHttpMessageHandler<AuthorizationHeaderHandler>();
 
 var app = builder.Build();
 

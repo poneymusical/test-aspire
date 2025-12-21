@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Shared;
 
-namespace TestAspire.Web._Setup;
+namespace TestAspire.Web._Authentication;
 
 internal static class AuthenticationSetup
 {
