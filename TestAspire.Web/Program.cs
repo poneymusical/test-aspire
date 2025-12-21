@@ -1,12 +1,19 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.IdentityModel.Logging;
+using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Shared;
-using TestAspire.Web;
+using TestAspire.Web._Setup;
 using TestAspire.Web.ApiClients;
 using TestAspire.Web.Components;
+
+IdentityModelEventSource.ShowPII = true;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add service defaults & Aspire client integrations.
 builder.AddServiceDefaults();
+builder.AddAuthentication();
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
@@ -34,10 +41,13 @@ app.UseAntiforgery();
 app.UseOutputCache();
 
 app.MapStaticAssets();
-
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode();
+    .AddInteractiveServerRenderMode()
+    .RequireAuthorization();
 
 app.MapDefaultEndpoints();
+app.MapSignout();
 
 app.Run();

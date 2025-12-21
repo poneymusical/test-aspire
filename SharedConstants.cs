@@ -13,11 +13,24 @@ public static class Constants
         public const string Postgres = "postgres-service";
         public const string Api = "api-service";
         public const string Frontend = "frontend-service";
-        public const string ApiMigrationService = "api-migration-service";
+        public const string ApiMigration = "api-migration-service";
+        public const string Keycloak = "keycloak-service";
     }
 
     public static class Databases
     {
         public const string Api = "api-database";
+    }
+    
+    public static class Ports
+    {
+        public const int Keycloak = 8080;
+    }
+
+    public static class Authentication
+    {
+        public const string Realm = "TestAspire";
+        public const string ApiScope = "api";
+        public const string WebClient = "web";
     }
 }
