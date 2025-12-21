@@ -5,7 +5,8 @@ internal static class PersonsEndpoints
     internal static void MapPersonsEndpoints(this WebApplication app)
     {
         var group = app.MapGroup("/persons")
-            .WithTags("Persons");
+            .WithTags("Persons")
+            .RequireAuthorization();
         
         group.MapPost("/search", SearchPersons.Execute)
             .WithName("SearchPersons")

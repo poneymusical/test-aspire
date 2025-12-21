@@ -5,7 +5,8 @@ internal static class DepartmentsEndpoints
     internal static void MapDepartmentsEndpoints(this WebApplication app)
     {
         var group = app.MapGroup("/departments")
-            .WithTags("Departments");
+            .WithTags("Departments")
+            .RequireAuthorization();
         
         group.MapGet("/", GetAllDepartments.Execute)
             .WithName("GetAllDepartments")
