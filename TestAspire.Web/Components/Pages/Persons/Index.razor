@@ -3,6 +3,8 @@
 @using Telerik.DataSource.Extensions
 @using TestAspire.Shared.DTOs
 @using TestAspire.Web.ApiClients
+@using FilterOperator = Telerik.DataSource.FilterOperator
+@using GridColumn = Telerik.Blazor.Components.GridColumn
 @inject PersonsClient PersonsClient
 @inject DepartmentsClient DepartmentsClient
 
@@ -10,7 +12,18 @@
 
 <h1>Persons</h1>
 
-<NavLink class="btn btn-primary" href="/persons/add">Add person</NavLink>
+<NavLink class="btn btn-primary" href="/persons/add">Add person (whole page)</NavLink>
+
+<Button @onclick="ShowModal">Add person (modal)</Button>
+<Modal @ref="@addModal" Title="Add person">
+    <BodyTemplate>
+        <Add/>
+    </BodyTemplate>
+    <FooterTemplate>
+        <Button Color="ButtonColor.Secondary" @onclick="OnHideModalClick">Close</Button>
+        <Button Color="ButtonColor.Primary">Save changes</Button>
+    </FooterTemplate>
+</Modal>
 
 <TelerikGrid TItem="@PersonListItemDTO" OnRead="@Read" FilterMode="@GridFilterMode.FilterMenu" 
              Sortable="true" Pageable="true" Height="600px" Resizable="true" Class="grid"
@@ -54,6 +67,8 @@
 
 @code {
     List<DepartmentDTO> _allDepartments = [];
+
+    private Modal addModal = null!;
 
     protected override async Task OnInitializedAsync()
     {
@@ -104,5 +119,15 @@
     {
         var personId = ((PersonListItemDTO)args.Item).Id;
         await PersonsClient.DeletePerson(personId, CancellationToken.None);
+    }
+    
+    private async Task ShowModal()
+    {
+        await addModal.ShowAsync();
+    }
+
+    private async Task OnHideModalClick()
+    {
+        await addModal.HideAsync();
     }
 }

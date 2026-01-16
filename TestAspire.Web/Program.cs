@@ -17,6 +17,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddTelerikBlazor();
 builder.Services.AddOutputCache();
+builder.Services.AddBlazorBootstrap();
 
 var apiBaseAddress = new Uri($"https+http://{Constants.Services.Api}");
 builder.Services.AddHttpContextAccessor();

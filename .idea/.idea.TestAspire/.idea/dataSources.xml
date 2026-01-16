@@ -22,5 +22,12 @@
       <jdbc-url>jdbc:postgresql://localhost:32771/?password=VSWj%28F%2194%2B%7B%293n3-3a%7D%7B*%2B&amp;user=postgres</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
+    <data-source source="LOCAL" name="postgres-service" uuid="ece842ba-d235-46e9-a7fb-caa2fad3d13b">
+      <driver-ref>postgresql</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
+      <jdbc-url>jdbc:postgresql://localhost:51036/?password=WvfUN5fsncnb9KRsxh9M%29T&amp;user=postgres</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
   </component>
 </project>
