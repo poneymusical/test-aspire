@@ -54,11 +54,11 @@
     </GridColumns>
 </TelerikGrid>
 
-<ModalEdit @ref="_modalEdit" OnSubmitCallback="() => _grid.Rebind()"></ModalEdit>
+<EditModal @ref="_editModal" OnSubmitCallback="() => _grid.Rebind()"></EditModal>
 
 @code {
     private List<DepartmentDTO> _allDepartments = [];
-    private ModalEdit _modalEdit = null!;
+    private EditModal _editModal = null!;
 
     protected override async Task OnInitializedAsync()
     {
@@ -115,11 +115,11 @@
     private async Task EditOnClick(GridCommandEventArgs args)
     {
         var personId = ((PersonListItemDTO)args.Item).Id;
-        await _modalEdit.ShowAsync(personId);
+        await _editModal.ShowAsync(personId);
     }
 
     private async Task AddOnClick()
     {
-        await _modalEdit.ShowAsync();
+        await _editModal.ShowAsync();
     }
 }
