@@ -8,19 +8,29 @@ internal static class PersonsEndpoints
             .WithTags("Persons")
             .RequireAuthorization();
         
-        group.MapPost("/search", SearchPersons.Execute)
-            .WithName("SearchPersons")
-            .WithDisplayName("Search persons")
-            .WithDescription("Search persons with pagination, filtering and sorting");
+        group.MapPost("/", CreatePerson.Execute)
+            .WithName("CreatePerson")
+            .WithDisplayName("Create person")
+            .WithDescription("Creates a new person");
+        
+        group.MapGet("/{id}", ReadPerson.Execute)
+            .WithName("ReadPerson")
+            .WithDisplayName("Read person")
+            .WithDescription("Reads a person by id");
+        
+        group.MapPut("/{id}", UpdatePerson.Execute)
+            .WithName("UpdatePerson")
+            .WithDisplayName("Update person")
+            .WithDescription("Updates an existing person");
         
         group.MapDelete("/{id}", DeletePerson.Execute)
             .WithName("DeletePerson")
             .WithDisplayName("Delete person")
-            .WithDescription("Delete a person by id");
+            .WithDescription("Deletes a person by id");
         
-        group.MapPost("/", AddPerson.Execute)
-            .WithName("AddPerson")
-            .WithDisplayName("Add person")
-            .WithDescription("Add a new person");
+        group.MapPost("/search", SearchPersons.Execute)
+            .WithName("SearchPersons")
+            .WithDisplayName("Search persons")
+            .WithDescription("Searches persons with pagination, filtering and sorting");
     }
 }

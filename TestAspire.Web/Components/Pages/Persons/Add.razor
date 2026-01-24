@@ -7,41 +7,51 @@
 
 <h1>Add a person</h1>
 
-<form method="post" @onsubmit="Submit" @formname="person-add-form">
-    <AntiforgeryToken/>
+<EditForm Model="Model" OnValidSubmit="Submit" FormName="person-add-form">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
     <div>
         <label>
-            <span class="form-label">Firstname</span> 
-            <InputText @bind-Value="Model.Firstname" class="form-control" />
+            <span class="form-label">Firstname</span>
+            <InputText @bind-Value="Model.Firstname" class="form-control"/>
         </label>
     </div>
     <div>
         <label>
-            <span class="form-label">Lastname</span> 
-            <InputText @bind-Value="Model.Lastname" class="form-control" />
+            <span class="form-label">Lastname</span>
+            <InputText @bind-Value="Model.Lastname" class="form-control"/>
         </label>
     </div>
     <div>
         <label>
-            <span class="form-label">Birthdate</span> 
-            <InputDate TValue="DateOnly" @bind-Value="Model.BirthDate" class="form-control" />
+            <span class="form-label">Birthdate</span>
+            <InputDate TValue="DateOnly" @bind-Value="Model.BirthDate" class="form-control"/>
         </label>
     </div>
     <div>
-        <button type="submit" class="btn btn-primary">Save</button>
-        <a class="btn btn-secondary" href="/persons">Cancel</a>
+        <label>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a class="btn btn-secondary" href="/persons">Cancel</a>
+            <button type="reset" class="btn btn-secondary" @onclick="Reset">Reset</button>
+        </label>
     </div>
-</form>
+</EditForm>
 
 @code {
-
     [SupplyParameterFromForm(FormName = "person-add-form")]
-    private AddPersonDTO Model { get; set; } = new();
+    private PersonEditionDTO Model { get; set; } = null!;
+
+    protected override void OnInitialized() => Model = new();
 
     private async Task Submit()
     {
         Logger.LogInformation("In Submit");
         await PersonsClient.AddPerson(Model, CancellationToken.None);
         Navigation.NavigateTo("/persons");
+    }
+
+    private async Task Reset()
+    {
+        Model = new();
     }
 }

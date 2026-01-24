@@ -6,9 +6,9 @@ using TestAspire.Shared.DTOs;
 
 namespace TestAspire.Api.Persons;
 
-internal static class AddPerson
+internal static class CreatePerson
 {
-    internal static async Task<Created> Execute([FromBody] AddPersonDTO request, AppDbContext dbContext, CancellationToken ct)
+    internal static async Task<Created> Execute([FromBody] PersonEditionDTO request, AppDbContext dbContext, CancellationToken ct)
     {
         var person = new Person(request.Firstname, request.Lastname, request.BirthDate);
         await dbContext.AddAsync(person, ct);

@@ -1,0 +1,81 @@
+@using TestAspire.Shared.DTOs
+@using TestAspire.Web.ApiClients
+@inject PersonsClient PersonsClient
+@inject ILogger<ModalEdit> Logger;
+
+<TelerikDialog @bind-Visible="Visible" Width="320px">
+    <DialogContent>
+        <EditForm Model="Model" OnValidSubmit="Submit" FormName="person-add-form">
+            <DataAnnotationsValidator/>
+            <ValidationSummary/>
+            <div>
+                <label>
+                    <span class="form-label">Firstname</span>
+                    <InputText @bind-Value="Model.Firstname" class="form-control"/>
+                </label>
+            </div>
+            <div>
+                <label>
+                    <span class="form-label">Lastname</span>
+                    <InputText @bind-Value="Model.Lastname" class="form-control"/>
+                </label>
+            </div>
+            <div>
+                <label>
+                    <span class="form-label">Birthdate</span>
+                    <InputDate TValue="DateOnly" @bind-Value="Model.BirthDate" class="form-control"/>
+                </label>
+            </div>
+            <div>
+                <label>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button class="btn btn-secondary" @onclick="HideAsync">Cancel</button>
+                </label>
+            </div>
+        </EditForm>
+    </DialogContent>
+</TelerikDialog>
+
+@code {
+    private Guid? Id { get; set; }
+    private bool Visible { get; set; }
+    
+    [Parameter]
+    public EventCallback OnSubmitCallback { get; set; }
+    
+    [SupplyParameterFromForm(FormName = "person-add-form")]
+    private PersonEditionDTO Model { get; set; } = null!;
+
+    private async Task RefreshModel()
+    {
+        if (Id.HasValue)
+            Model = await PersonsClient.ReadPerson(Id.Value, CancellationToken.None);
+        else 
+            Model = new();
+    }
+
+    public async Task ShowAsync(Guid? id = null)
+    {
+        Id = id;
+        await RefreshModel();
+        Visible = true;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task HideAsync()
+    {
+        Visible = false;
+        await InvokeAsync(StateHasChanged);
+    }
+    
+    private async Task Submit()
+    {
+        Logger.LogInformation("In Submit");
+        if (Id.HasValue)
+            await PersonsClient.UpdatePerson(Id.Value, Model, CancellationToken.None);
+        else
+            await PersonsClient.AddPerson(Model, CancellationToken.None);
+        await OnSubmitCallback.InvokeAsync();
+        await HideAsync();
+    }
+}
