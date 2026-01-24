@@ -3,6 +3,8 @@
 @using Telerik.DataSource.Extensions
 @using TestAspire.Shared.DTOs
 @using TestAspire.Web.ApiClients
+@using FilterOperator = Telerik.DataSource.FilterOperator
+@using GridColumn = Telerik.Blazor.Components.GridColumn
 @inject PersonsClient PersonsClient
 @inject DepartmentsClient DepartmentsClient
 
@@ -10,11 +12,11 @@
 
 <h1>Persons</h1>
 
-<NavLink class="btn btn-primary" href="/persons/add">Add person</NavLink>
+<button class="btn btn-primary" @onclick="AddOnClick">Add person</button>
 
 <TelerikGrid TItem="@PersonListItemDTO" OnRead="@Read" FilterMode="@GridFilterMode.FilterMenu" 
              Sortable="true" Pageable="true" Height="600px" Resizable="true" Class="grid"
-             EditMode="GridEditMode.None">
+             EditMode="GridEditMode.None" @ref="_grid">
     <GridColumns>
         <GridColumn Field="@nameof(PersonListItemDTO.Id)" FieldType="@(typeof(Guid))" Title="Id" Visible="false"/>
         <GridColumn Field="@nameof(PersonListItemDTO.Firstname)" FieldType="@(typeof(string))" Title="Firstname"/>
@@ -46,14 +48,17 @@
             </FilterMenuButtonsTemplate>
         </GridColumn>
         <GridCommandColumn>
-            <GridCommandButton Command="OpenEditForm" Icon="@SvgIcon.Pencil"/>
+            <GridCommandButton Command="OpenEditForm" Icon="@SvgIcon.Pencil" OnClick="@EditOnClick"/>
             <GridCommandButton Command="Delete" Icon="@SvgIcon.EraserSolid" OnClick="@DeleteOnClickHandler"/>
         </GridCommandColumn>
     </GridColumns>
 </TelerikGrid>
 
+<EditModal @ref="_editModal" OnSubmitCallback="() => _grid.Rebind()"></EditModal>
+
 @code {
-    List<DepartmentDTO> _allDepartments = [];
+    private List<DepartmentDTO> _allDepartments = [];
+    private EditModal _editModal = null!;
 
     protected override async Task OnInitializedAsync()
     {
@@ -71,8 +76,9 @@
 
     List<Guid> _membershipsFilteredValues = [];
     private string _activeMembershipsHeaderClass = "";
-    
-    void ClearActiveMembershipsFilter(FilterMenuTemplateContext context)
+    private TelerikGrid<PersonListItemDTO> _grid;
+
+    void ClearActiveMembershipsFilter(FilterMenuTemplateContext _)
     {
         _membershipsFilteredValues.Clear();
         _activeMembershipsHeaderClass = "";
@@ -104,5 +110,16 @@
     {
         var personId = ((PersonListItemDTO)args.Item).Id;
         await PersonsClient.DeletePerson(personId, CancellationToken.None);
+    }
+
+    private async Task EditOnClick(GridCommandEventArgs args)
+    {
+        var personId = ((PersonListItemDTO)args.Item).Id;
+        await _editModal.ShowAsync(personId);
+    }
+
+    private async Task AddOnClick()
+    {
+        await _editModal.ShowAsync();
     }
 }

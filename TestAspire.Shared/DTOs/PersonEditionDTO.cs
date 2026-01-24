@@ -3,8 +3,10 @@ using TestAspire.Shared.Validation;
 
 namespace TestAspire.Shared.DTOs;
 
-public record AddPersonDTO
+public record PersonEditionDTO
 {
+    public Guid? Id { get; init; }
+    
     [Required] 
     [MaxLength(255)] 
     public string Firstname { get; set; } = null!;
